@@ -23,6 +23,11 @@ const { chromium } = require("playwright-core");
       ]);
       assert.equal(await d.failure(), null);
     }
+    // Simulate a slow first read so it cannot silently discard the first input.
+    await page.route("**/events", async route => {
+      await new Promise(resolve => setTimeout(resolve, 350));
+      await route.continue();
+    }, {times:1});
     const response = await page.goto(
       process.env.URL_TEST || "http://127.0.0.1:8090/",
     );
@@ -33,6 +38,8 @@ const { chromium } = require("playwright-core");
       mimeType: "text/plain",
       buffer: Buffer.from("sample"),
     });
+    await page.waitForTimeout(500);
+    assert.ok(await page.inputValue("#file"));
     await click("Upload");
     await has("test.txt");
     await download("Download");
