@@ -131,7 +131,7 @@ function render() {
     return;
   }
   $("stage").innerHTML =
-    `<section><h2>${t("Temporary storage", "Almacenamiento temporal")}</h2><p>${t("One file per tab, up to 256 KiB. Replaced on upload. Expires after 30 minutes. Never upload private data.", "Un archivo por pestaña, hasta 256 KiB. Cada subida reemplaza el anterior. Vence en 30 minutos. Evita datos privados.")}</p><form data-form="upload"><input type="file" id="file" name="file" required><button>${t("Upload", "Subir")}</button></form></section>
+    `<section><h2>${t("Temporary storage", "Almacenamiento temporal")}</h2><p>${t("One file per tab, up to 256 KiB. Replaced on upload. Expires after 30 minutes. Never upload private data.", "Un archivo por pestaña, hasta 256 KiB. Cada subida reemplaza el anterior. Vence en 30 minutos. Evita datos privados.")}</p><form data-form="upload"><label class="control" for="file"><span>${t("Choose a file","Elige un archivo")}</span><input type="file" id="file" name="file" required></label><button>${t("Upload", "Subir")}</button></form></section>
  <section><div class="line"><strong>${file ? esc(file.name) : t("No files", "Sin archivos")}</strong>${btn("refresh", t("Refresh", "Actualizar"), "", true)}</div>${file ? `<p>${file.size} bytes</p><meter max="262144" value="${file.size}"></meter><div class="tools">${btn("download", t("Download", "Descargar"))}${btn("delete", t("Remove", "Eliminar"), "", true)}</div>` : ""}</section>`;
 }
 async function action(a, d) {

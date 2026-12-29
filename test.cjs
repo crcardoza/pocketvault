@@ -33,6 +33,7 @@ const { chromium } = require("playwright-core");
     );
     assert.equal(response.status(), 200);
     assert.equal(await page.title(), "PocketVault");
+    await page.getByText("Choose a file",{exact:true}).first().waitFor();
     await page.setInputFiles("#file", {
       name: "test.txt",
       mimeType: "text/plain",
